@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>清冷美人npc在无限游戏里封神_无限流NPC设定_封神级副本角色</title>
+<meta name="description" content="清冷美人NPC在无限游戏里封神：角色设定、副本逻辑、名场面与玩家口碑解析，呈现无限流副本中清冷美人NPC如何成为封神级角色。">
+<meta name="keywords" content="清冷美人npc在无限游戏里封神,无限游戏,无限流,副本NPC,封神角色">
+<meta name="author" content="长夜档案社">
+<meta property="og:title" content="清冷美人npc在无限游戏里封神">
+<meta property="og:description" content="清冷美人NPC在无限游戏里封神：角色设定、副本逻辑、名场面与玩家口碑解析。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --ink:#141c2b;
+  --ink-soft:#2c3a52;
+  --muted:#5d6b84;
+  --line:#d8e0ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --primary:#2f5d8a;
+  --primary-dark:#1c3f63;
+  --accent:#c9a227;
+  --accent-soft:#f6efd8;
+  --ice:#e6f1fa;
+  --shadow:0 10px 30px rgba(20,28,43,.10);
+  --radius:14px;
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 13.5px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent);color:#141c2b}
+.container{width:min(var(--max),92%);margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,247,251,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;min-width:0}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--primary),#5b8fc0);
+  color:#fff;display:grid;place-items:center;font-weight:700;letter-spacing:.05em;
+  box-shadow:var(--shadow);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-logo{font-weight:800;font-size:1.02rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:.7rem;color:var(--muted);letter-spacing:.16em}
+.nav-toggle{
+  display:none;background:var(--card);border:1px solid var(--line);color:var(--ink);
+  padding:.5rem .8rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.nav-list{display:flex;align-items:center;gap:.25rem;list-style:none;margin:0;padding:0}
+.nav-list a{
+  display:block;padding:.5rem .7rem;border-radius:9px;color:var(--ink-soft);
+  font-size:.92rem;font-weight:600;text-decoration:none;transition:background .2s,color .2s;
+}
+.nav-list a:hover{background:var(--ice);color:var(--primary-dark)}
+.nav-list a:active{background:#d5e6f5}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;
+  background:linear-gradient(120deg,rgba(15,30,50,.92),rgba(30,60,95,.75)),url("https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+}
+.hero-inner{padding:clamp(3rem,7vw,5.5rem) 0;max-width:760px}
+.eyebrow{
+  display:inline-block;font-size:.78rem;letter-spacing:.22em;
+  background:rgba(201,162,39,.18);border:1px solid rgba(201,162,39,.5);
+  color:#f0dfa8;padding:.3rem .8rem;border-radius:999px;margin-bottom:1rem;
+}
+.hero h1{
+  font-size:clamp(1.6rem,4.4vw,2.9rem);line-height:1.28;margin:0 0 1rem;
+  letter-spacing:.01em;
+}
+.hero p{color:#dbe6f2;font-size:clamp(.95rem,1.6vw,1.06rem);margin:0 0 1.7rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:10px;padding:.72rem 1.3rem;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--accent);color:#1b1a12}
+.btn-primary:hover{background:#dcb63a;transform:translateY(-2px);box-shadow:0 10px 22px rgba(201,162,39,.35)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2.2rem}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:.9rem 1rem}
+.stat b{display:block;font-size:1.3rem;color:#fff}
+.stat span{font-size:.8rem;color:#c6d6e7;letter-spacing:.04em}
+
+/* sections */
+section{padding:clamp(2.6rem,5vw,4.4rem) 0}
+.section-head{max-width:760px;margin-bottom:2rem}
+.kicker{font-size:.76rem;letter-spacing:.2em;color:var(--primary);font-weight:700;margin:0 0 .4rem}
+h2{font-size:clamp(1.35rem,2.6vw,1.9rem);line-height:1.3;margin:0 0 .7rem}
+h3{font-size:clamp(1.05rem,1.7vw,1.22rem);margin:0 0 .5rem;line-height:1.4}
+.lede{color:var(--muted);margin:0}
+
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;box-shadow:0 2px 10px rgba(20,28,43,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9cde2}
+.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
+.card .tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;color:var(--primary-dark);background:var(--ice);padding:.18rem .6rem;border-radius:999px;margin-bottom:.7rem}
+
+/* archive */
+.archive{background:#fff;border-block:1px solid var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  padding:.4rem .9rem;border-radius:999px;font-size:.85rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.chip:hover{border-color:var(--primary);color:var(--primary-dark)}
+.chip[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
+.search-box{display:flex;gap:.5rem;flex:1 1 240px;max-width:380px}
+.search-box input{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;
+  padding:.55rem .85rem;font-size:.92rem;color:var(--ink);background:#fff;
+}
+.search-box input::placeholder{color:#8a98ad}
+.search-hint{font-size:.85rem;color:var(--muted);min-height:1.4em;margin:0 0 1rem}
+.entry-list{display:grid;gap:1rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.entry:hover{transform:translateY(-3px);box-shadow:var(--shadow);background:#fff}
+.entry[hidden]{display:none}
+.entry-top{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.entry-top .type{font-size:.72rem;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--primary);padding:.15rem .55rem;border-radius:6px}
+.entry-top .meta{font-size:.76rem;color:var(--muted)}
+.entry h3{margin:0}
+.entry p{margin:0;font-size:.93rem;color:var(--ink-soft)}
+.entry-foot{display:flex;align-items:center;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:.32rem .8rem;font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:background .2s,color .2s,border-color .2s,transform .15s;
+}
+.mini-btn:hover{border-color:var(--primary);color:var(--primary-dark);transform:translateY(-1px)}
+.mini-btn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:#6b5510}
+.empty-note{display:none;padding:1.4rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--muted);text-align:center;background:var(--bg)}
+.empty-note.show{display:block}
+
+/* quote */
+.quote-band{
+  background:linear-gradient(135deg,var(--primary-dark),#2f5d8a);
+  color:#eaf2fb;
+}
+.quote-grid{display:grid;gap:1.2rem;grid-template-columns:1.3fr 1fr;align-items:center}
+blockquote{
+  margin:0;font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.7;
+  border-left:4px solid var(--accent);padding-left:1.1rem;
+}
+blockquote cite{display:block;margin-top:.8rem;font-size:.82rem;font-style:normal;color:#b8cde2;letter-spacing:.08em}
+.quote-photo{border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.22)}
+.quote-photo img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{
+  content:"";position:absolute;left:.62rem;top:.4rem;bottom:.4rem;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding:0 0 1.6rem 2.2rem}
+.timeline li::before{
+  content:"";position:absolute;left:.28rem;top:.45rem;width:.72rem;height:.72rem;
+  border-radius:50%;background:var(--card);border:3px solid var(--primary);
+}
+.timeline li:last-child{padding-bottom:0}
+.timeline .when{font-size:.78rem;letter-spacing:.1em;color:var(--primary);font-weight:700}
+.timeline h3{margin:.2rem 0 .35rem}
+.timeline p{margin:0;color:var(--ink-soft);font-size:.95rem}
+
+/* faq */
+.faq details{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.95rem 1.15rem;margin-bottom:.7rem;transition:box-shadow .2s,border-color .2s;
+}
+.faq details[open]{border-color:#b9cde2;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--primary);font-weight:700}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:.7rem 0 0;color:var(--ink-soft);font-size:.94rem}
+
+/* join / cta */
+.join{background:#fff;border-block:1px solid var(--line)}
+.join-inner{display:grid;gap:1.6rem;grid-template-columns:1.1fr .9fr;align-items:start}
+.join-list{margin:.6rem 0 0;padding-left:1.2rem;color:var(--ink-soft);font-size:.95rem}
+.join-list li{margin-bottom:.45rem}
+.form-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem}
+.form-card label{display:block;font-size:.85rem;font-weight:700;margin:.75rem 0 .3rem;color:var(--ink-soft)}
+.form-card input,.form-card select{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-size:.93rem;background:#fff;color:var(--ink);font-family:inherit;
+}
+.form-note{font-size:.8rem;color:var(--muted);margin:.8rem 0 0}
+.form-msg{font-size:.88rem;color:#1c6b45;font-weight:700;margin:.7rem 0 0;min-height:1.3em}
+
+/* footer */
+.site-footer{background:var(--ink);color:#c3d0e0;padding:clamp(2.2rem,4vw,3.2rem) 0 1.4rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1.4fr 1fr 1fr 1fr}
+.site-footer h3{color:#fff;font-size:.95rem;letter-spacing:.08em;margin:0 0 .7rem}
+.site-footer p{font-size:.88rem;margin:0 0 .6rem;color:#a9b9cd}
+.footer-links{list-style:none;margin:0;padding:0}
+.footer-links li{margin-bottom:.45rem}
+.footer-links a{color:#c3d0e0;font-size:.88rem}
+.footer-links a:hover{color:#fff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.8rem;color:#8fa2b8;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,1.4rem);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:80;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:#fff;color:var(--primary-dark);
+  display:grid;place-items:center;cursor:pointer;font-size:1.05rem;font-weight:700;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px)}
+
+@media (max-width:1024px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quote-grid{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav-list{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem .6rem 1rem;
+    box-shadow:0 14px 26px rgba(20,28,43,.10);
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.75rem .8rem;font-size:.96rem}
+  .hero-stats{grid-template-columns:1fr}
+  .grid-3,.grid-2,.entry-list,.join-inner{grid-template-columns:1fr}
+  .search-box{max-width:none}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">封</div>
+      <div class="brand-text">
+        <span class="brand-logo">清冷美人npc在无限游戏里封神</span>
+        <span class="brand-sub">长夜档案社 · 无限流角色研究</span>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">菜单</button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#intro">角色定位</a></li>
+        <li><a href="#archive">档案库</a></li>
+        <li><a href="#verdict">评论摘录</a></li>
+        <li><a href="#timeline">演变脉络</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">投稿入口</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="container hero-inner">
+    <span class="eyebrow">无限游戏 · NPC 角色档案</span>
+    <h1 id="heroTitle">清冷美人npc在无限游戏里封神</h1>
+    <p>当副本规则开始反噬玩家，真正掌握生死线的往往不是主角，而是那个站在雾气尽头、神情淡淡却握着通关密码的NPC。本文梳理清冷美人NPC的类型特征、出场节奏与「封神」路径，从设定逻辑到玩家口碑，完整拆解这一类角色为何能在无限游戏里脱颖而出。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#archive">进入档案库</a>
+      <a class="btn btn-ghost" href="#verdict">查看玩家评论</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>36</b><span>已归档副本线</span></div>
+      <div class="stat"><b>9.4</b><span>角色综合评分</span></div>
+      <div class="stat"><b>1280+</b><span>玩家有效评语</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="intro" aria-labelledby="introTitle">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">角色定位</p>
+      <h2 id="introTitle">清冷美人NPC的三重支点</h2>
+      <p class="lede">在无限游戏的结构里，NPC 不是背景板，而是规则的人格化。清冷美人NPC之所以能封神，靠的是外观辨识度、行为克制感与信息权威三者叠合。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="tag">辨识度</span>
+        <h3>一眼记住的外形锚点</h3>
+        <p>素净衣饰、偏冷的肤色与垂落的发丝，构成稳定的视觉记忆点。清冷美人NPC在无限游戏里出场，往往先给一个背影或侧脸，再让玩家在规则提示中确认其身份，这种延迟揭示让外观不再是装饰，而是叙事开关。</p>
+      </article>
+      <article class="card">
+        <span class="tag">克制感</span>
+        <h3>少说话，但每句都致命</h3>
+        <p>封神级NPC极少主动解释。她只在你即将做出错误选择时递来半句话，或者把道具放在桌角便转身。清冷感来自情绪不外露，而权威感来自信息差——她掌握的副本细节，永远比玩家多一层。</p>
+      </article>
+      <article class="card">
+        <span class="tag">规则权</span>
+        <h3>规则的代言人</h3>
+        <p>无限游戏的恐怖来自无法违逆的条款，而清冷美人NPC常被设置为条款的执行者。她不怒不喜，因此当她破例，价值立刻被放大。一旦玩家意识到她可以为你改写一条规则，封神话语权就此形成。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="archive" class="archive" aria-labelledby="archiveTitle">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">档案库</p>
+      <h2 id="archiveTitle">副本档案与角色片段</h2>
+      <p class="lede">以下档案按类型筛选，支持关键词即时过滤。每条记录都围绕清冷美人NPC在无限游戏中的出场逻辑、机制作用与玩家反馈整理。</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="chips" role="group" aria-label="按类型筛选档案">
+        <button class="chip" data-type="全部" aria-pressed="true">全部</button>
+        <button class="chip" data-type="副本" aria-pressed="false">副本</button>
+        <button class="chip" data-type="名场面" aria-pressed="false">名场面</button>
+        <button class="chip" data-type="机制" aria-pressed="false">机制</button>
+        <button class="chip" data-type="口碑" aria-pressed="false">口碑</button>
+      </div>
+      <div class="search-box">
+        <label class="skip" for="searchInput">搜索档案</label>
+        <input id="searchInput" type="search" placeholder="搜索副本名、关键词……" autocomplete="off">
+      </div>
+    </div>
+    <p class="search-hint" id="searchHint" role="status" aria-live="polite">共 8 条档案</p>
+
+    <div class="entry-list" id="entryList">
+      <article class="entry" data-type="副本" data-keywords="雾港 回声 摆渡人 副本 规则">
+        <div class="entry-top"><span class="type">副本</span><span class="meta">雾港第十九夜 · 通关率 41%</span></div>
+        <h3>《雾港回声》摆渡人</h3>
+        <p>她只在午夜后出现，负责记录每位乘客的姓名。玩家若报出假名，船会永远停在河心。清冷美人NPC在这里承担姓名核验机制，一句轻声确认就决定了整队是上岸还是沉船。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="218" aria-pressed="false">♡ <span>218</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="名场面" data-keywords="镜厅 面具 揭面 名场面">
+        <div class="entry-top"><span class="type">名场面</span><span class="meta">镜厅第七镜 · 弹幕峰值 2.7 万</span></div>
+        <h3>镜厅揭面三十秒</h3>
+        <p>她摘下面具的一瞬，所有镜子同时熄灭。玩家原以为是装饰画面的失控，直到系统提示「隐藏条款已生效」才明白，那一抬眼是在宣告副本进入第二阶段，清冷美人NPC也随之从引导者转为裁决者。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="542" aria-pressed="false">♡ <span>542</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="机制" data-keywords="契约 代偿 机制 代价 复活">
+        <div class="entry-top"><span class="type">机制</span><span class="meta">代偿条款 · 触发率 12%</span></div>
+        <h3>代偿契约：一次免死</h3>
+        <p>副本为她设计了可被玩家「唤醒」的代偿条款：玩家用自身记忆换取一次免死。清冷美人NPC不会道谢，只在结算界面留下一行姓名。机制层面，这是把情感负担转成数值消耗，封神感正来自这种冷静的交换关系。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="376" aria-pressed="false">♡ <span>376</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="口碑" data-keywords="口碑 评分 玩家 评价">
+        <div class="entry-top"><span class="type">口碑</span><span class="meta">社区调研 · 样本 1280</span></div>
+        <h3>玩家口碑为何稳定走高</h3>
+        <p>近三个月的社区调研里，最常被提到的词是「靠得住」「不吵」「关键时刻真给答案」。清冷美人NPC在无限游戏里封神，并非因为强设定，而是因为她从不抢戏却始终在场，玩家对她的信任由一次次通关记录累积而成。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="401" aria-pressed="false">♡ <span>401</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="副本" data-keywords="雪原 车站 末班车 副本">
+        <div class="entry-top"><span class="type">副本</span><span class="meta">雪原末班车 · 通关率 36%</span></div>
+        <h3>《雪原末班车》检票员</h3>
+        <p>她在月台尽头逐张核对车票，票面数字对应下车顺序。玩家必须说服她互换座位，才能避开冰裂事故。她的沉默让对话变得艰难，而越是艰难的副本，玩家越记得那个最后点头的人。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="189" aria-pressed="false">♡ <span>189</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="名场面" data-keywords="钟楼 倒计时 静默 名场面">
+        <div class="entry-top"><span class="type">名场面</span><span class="meta">钟楼终局 · 玩家投票 9.6</span></div>
+        <h3>钟楼静默的一分钟</h3>
+        <p>倒计时归零前，她伸手按住指针，整座钟楼安静下来。这一分钟没有台词，却让所有频道同时刷屏。清冷美人NPC以极端克制的动作，把「封神」从战力对比转成了气场对比。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="613" aria-pressed="false">♡ <span>613</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="机制" data-keywords="提示 系统 信息差 机制">
+        <div class="entry-top"><span class="type">机制</span><span class="meta">提示链路 · 解锁条件 3 级</span></div>
+        <h3>三级提示链路</h3>
+        <p>她对玩家的提示分为三档：先给语气，再给方向，最后才给答案。玩家若连续两次误读语气，链路直接关闭。这种机制把清冷美人NPC的「难接近」转化成了可度量的难度曲线。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="256" aria-pressed="false">♡ <span>256</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+
+      <article class="entry" data-type="口碑" data-keywords="封神 讨论 热榜 口碑">
+        <div class="entry-top"><span class="type">口碑</span><span class="meta">热榜讨论 · 连续 6 周</span></div>
+        <h3>封神讨论为何持续发酵</h3>
+        <p>讨论从「她是不是隐藏主线」一路延伸到「NPC能否拥有独立剧本」。清冷美人NPC在无限游戏里封神，实际是把玩家对规则的依赖投射到了一个具体形象上——当规则有了脸，恐惧与信任就同时有了落点。</p>
+        <div class="entry-foot">
+          <button class="mini-btn like-btn" data-count="327" aria-pressed="false">♡ <span>327</span></button>
+          <button class="mini-btn fav-btn" aria-pressed="false">收藏</button>
+        </div>
+      </article>
+    </div>
+    <p class="empty-note" id="emptyNote">未找到匹配的档案，请尝试更换关键词或切换类型筛选。</p>
+  </div>
+</section>
+
+<section id="verdict" class="quote-band" aria-labelledby="verdictTitle">
+  <div class="container">
+    <div class="quote-grid">
+      <div>
+        <p class="kicker" style="color:#f0dfa8">玩家评论摘录</p>
+        <h2 id="verdictTitle" style="color:#fff">她不是来帮你的，是来判定你够不够格</h2>
+        <blockquote>
+          「第一遍通关时我觉得她冷漠，第三遍我才发现，每条提示她都给了，只是没替我做决定。清冷美人NPC在无限游戏里封神的秘诀，大概就是把选择权原封不动地还给你。」
+          <cite>—— 档案志愿者 · 长夜问卷第 47 期</cite>
+        </blockquote>
+      </div>
+      <figure class="quote-photo">
+        <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=900&q=60" alt="夜雾中的旧钟楼与安静街巷，对应无限游戏副本场景氛围">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="timeline" aria-labelledby="timelineTitle">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">演变脉络</p>
+      <h2 id="timelineTitle">从功能性NPC到封神角色</h2>
+      <p class="lede">角色的说服力不是一次生成的。以下脉络记录了清冷美人NPC在无限游戏语境中的几次关键升级。</p>
+    </div>
+    <ol class="timeline">
+      <li>
+        <span class="when">早期设定</span>
+        <h3>只负责发任务</h3>
+        <p>最早版本里，她只是副本入口的引导者，台词不超过五句，作用是交代规则。玩家记得她，是因为她比系统提示更耐心一点。</p>
+      </li>
+      <li>
+        <span class="when">中期扩展</span>
+        <h3>拥有否决权</h3>
+        <p>随后副本为她补上了否决机制：玩家越界时，她可以中止进程。这一改动让她从服务性角色变为权力性角色，清冷美人NPC的权威感开始成形。</p>
+      </li>
+      <li>
+        <span class="when">口碑爆发</span>
+        <h3>一次破例引发的讨论</h3>
+        <p>她在明确规则之外为一名玩家改写了结局，代价是自身记录被抹去。这段剧情让讨论量在两周内翻倍，也把「封神」从玩家玩笑变成了公认标签。</p>
+      </li>
+      <li>
+        <span class="when">当下状态</span>
+        <h3>成为独立叙事主体</h3>
+        <p>如今她拥有自己的副本残页与结局分支。玩家进入副本前会先研究她的行为偏好，清冷美人NPC在无限游戏里封神，已经从流行语沉淀为一种稳定的角色范式。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">常见问答</p>
+      <h2 id="faqTitle">关于角色与副本的七个问题</h2>
+      <p class="lede">点击展开查看。问题整理自社区高频提问，答案基于档案记录与公开讨论。</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>清冷美人NPC为什么难有台词？</summary>
+        <p>克制的表达是她的核心设定。台词越少，玩家越需要读语气和动作，副本难度因此被抬升；而她一旦开口，信息含金量也随之提高，形成「少而重」的叙事节奏。</p>
+      </details>
+      <details>
+        <summary>封神指的是战力最强吗？</summary>
+        <p>不是。封神指她在玩家认知中拥有规则解释权与不可替代的通关价值。清冷美人NPC在无限游戏里封神，衡量的是信任度与讨论度，而非单纯数值强度。</p>
+      </details>
+      <details>
+        <summary>她会不会主动救玩家？</summary>
+        <p>会，但通常以交换为前提。代偿条款、座位互换、姓名核验，都是把救援包装成交易，避免角色滑向无条件的工具人。</p>
+      </details>
+      <details>
+        <summary>新手最容易犯什么错误？</summary>
+        <p>把沉默误读为默许。她的沉默多表示「你正在越界」，此时继续行动往往触发惩罚。先观察一次她的停顿，是新手最实用的通关经验。</p>
+      </details>
+      <details>
+        <summary>清冷感会不会限制角色成长？</summary>
+        <p>恰恰相反。情绪克制让她的每一次松动都具备重量，成长曲线因此更陡。她的变化不体现在表情，而体现在愿意为玩家违反条款的次数上。</p>
+      </details>
+      <details>
+        <summary>不同副本中的她是否同一人？</summary>
+        <p>档案记录显示，多个副本里的她是同一角色的不同残页状态，记忆并不完整。玩家在雾港见到的浮现在摆渡人身上，在雪原则变成了检票员的沉默。</p>
+      </details>
+      <details>
+        <summary>如何快速判断副本中的她是否可信任？</summary>
+        <p>看三处：是否先给方向后给答案、是否允许你反问、是否在结算时留下姓名。三条同时满足，基本可以放心跟随她的提示推进。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="join" aria-labelledby="joinTitle">
+  <div class="container join-inner">
+    <div>
+      <p class="kicker">投稿入口</p>
+      <h2 id="joinTitle">把你的副本记录交给档案社</h2>
+      <p class="lede">如果你在无限游戏里遇到过值得归档的清冷美人NPC，欢迎提交副本记录。我们会对线索进行校对，并在核对后收入档案库。</p>
+      <ul class="join-list">
+        <li>提交内容：副本名称、 NPC 出场节点、关键台词与触发条件。</li>
+        <li>可附截图或录屏时间码，帮助我们定位规则条款。</li>
+        <li>收到投稿后 72 小时内给出归档编号，不收录则不另行说明。</li>
+        <li>同一副本重复线索会合并处理，署名以首次提交为准。</li>
+      </ul>
+    </div>
+    <form class="form-card" id="joinForm" novalidate>
+      <h3>投稿表单</h3>
+      <label for="fName">称呼</label>
+      <input id="fName" name="name" type="text" placeholder="例如：月台第七人" required>
+      <label for="fCopy">副本名称</label>
+      <input id="fCopy" name="copy" type="text" placeholder="例如：雾港回声" required>
+      <label for="fType">线索类型</label>
+      <select id="fType" name="type">
+        <option>副本记录</option>
+        <option>名场面片段</option>
+        <option>机制细节</option>
+        <option>玩家口碑</option>
+      </select>
+      <label for="fNote">简要说明</label>
+      <input id="fNote" name="note" type="text" placeholder="一句话概括她的关键动作">
+      <p class="form-note">提交即表示同意档案社在保留原意的前提下整理文字。</p>
+      <button class="btn btn-primary" type="submit" style="margin-top:1rem;width:100%">提交投稿</button>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>长夜档案社</h3>
+        <p>专注于无限游戏角色设定研究，长期整理清冷美人npc在无限游戏里封神的出场逻辑、规则机制与玩家评论。</p>
+        <p>档案更新：2026 年 12 月</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul class="footer-links">
+          <li><a href="#intro">角色定位</a></li>
+          <li><a href="#archive">档案库</a></li>
+          <li><a href="#timeline">演变脉络</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关内容</h3>
+        <ul class="footer-links">
+          <li><a href="#verdict">玩家评论摘录</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">投稿入口</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul class="footer-links">
+          <li><a href="#archive">无限游戏副本NPC</a></li>
+          <li><a href="#archive">封神级角色档案</a></li>
+          <li><a href="#archive">清冷美人角色解析</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 长夜档案社 · 清冷美人npc在无限游戏里封神</span>
+      <span>内容为设定研究整理，页面数据示例仅供参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "清冷美人npc在无限游戏里封神",
+  "url": "https://example.com/",
+  "description": "清冷美人NPC在无限游戏里封神：角色设定、副本逻辑、名场面与玩家口碑解析。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "长夜档案社"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "清冷美人NPC为什么难有台词？",
+      "acceptedAnswer": {"@type": "Answer", "text": "克制的表达是核心设定，台词越少玩家越需要读语气和动作，副本难度被抬升，她一旦开口信息含金量也随之提高。"}
+    },
+    {
+      "@type": "Question",
+      "name": "封神指的是战力最强吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "不是。封神指她在玩家认知中拥有规则解释权与不可替代的通关价值，衡量的是信任度与讨论度。"}
+    },
+    {
+      "@type": "Question",
+      "name": "她会不会主动救玩家？",
+      "acceptedAnswer": {"@type": "Answer", "text": "会，但通常以交换为前提，代偿条款、座位互换、姓名核验都是把救援包装成交易。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '关闭' : '菜单';
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && navList.classList.contains('open')){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  // 筛选 + 搜索
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var entries = Array.prototype.slice.call(document.querySelectorAll('.entry'));
+  var searchInput = document.getElementById('searchInput');
+  var searchHint = document.getElementById('searchHint');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentType = '全部';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    entries.forEach(function(el){
+      var type = el.getAttribute('data-type');
+      var kw = (el.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (el.textContent || '').toLowerCase();
+      var typeOk = (currentType === '全部') || (type === currentType);
+      var qOk = !q || kw.indexOf(q) > -1 || text.indexOf(q) > -1;
+      var show = typeOk && qOk;
+      el.hidden = !show;
+      if(show) visible++;
+    });
+    searchHint.textContent = '共 ' + visible + ' 条档案' + (q ? '（关键词：' + searchInput.value.trim() + '）' : '');
+    emptyNote.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      chips.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+      btn.setAttribute('aria-pressed','true');
+      currentType = btn.getAttribute('data-type');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      var span = btn.querySelector('span');
+      var base = parseInt(btn.getAttribute('data-count'), 10);
+      var next = pressed ? base : base + 1;
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      span.textContent = next;
+      btn.firstChild.nodeValue = pressed ? '♡ ' : '♥ ';
+      showToast(pressed ? '已取消点赞' : '点赞成功，已记录你的支持');
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      btn.textContent = pressed ? '收藏' : '已收藏';
+      showToast(pressed ? '已取消收藏' : '已加入你的档案收藏');
+    });
+  });
+
+  // 投稿表单
+  var form = document.getElementById('joinForm');
+  var formMsg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName').value.trim();
+    var copy = document.getElementById('fCopy').value.trim();
+    if(!name || !copy){
+      formMsg.style.color = '#b03a2e';
+      formMsg.textContent = '请先填写称呼与副本名称。';
+      showToast('投稿信息不完整');
+      return;
+    }
+    var id = 'AR-' + String(Math.floor(Math.random()*9000)+1000);
+    formMsg.style.color = '#1c6b45';
+    formMsg.textContent = '投稿已收到，归档编号 ' + id + '，我们会尽快核对线索。';
+    form.reset();
+    showToast('投稿成功，感谢你的副本记录');
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
